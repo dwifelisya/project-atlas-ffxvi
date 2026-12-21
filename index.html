@@ -1,220 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Dwi Felisya | Project Atlas</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter&display=swap" rel="stylesheet">
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Connect JavaScript -->
-    <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dwi Felisya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Rosario:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- ===== CINEMATIC OPENING + RPG MENU ===== -->
-    <div id="game" data-screen="loading" aria-label="Project Atlas introduction">
-        <video class="game-video opening-video" id="openingVideo" autoplay muted playsinline preload="auto">
-            <source src="assets/videos/opening.mp4" type="video/mp4">
-        </video>
-        <video class="game-video menu-video" id="menuVideo" muted loop playsinline preload="auto">
-            <source src="assets/videos/main-menu.mp4" type="video/mp4">
-        </video>
-        <div class="game-vignette"></div>
-        <canvas id="embers" aria-hidden="true"></canvas>
-        <div class="screen loading">
-            <p id="loadingLabel">INITIALIZING THE CHRONICLE</p>
-            <div class="bar"><div id="fill"></div></div>
-        </div>
-        <div class="screen title">
-            <p class="game-kicker">A PERSONAL CHRONICLE</p>
-            <h1>PROJECT ATLAS</h1>
-            <p class="title-subtitle">A chronicle of Dwi Felisya</p>
-            <button id="startButton" type="button">PRESS ENTER TO BEGIN</button>
-        </div>
-        <div class="screen menu">
-            <div class="menu-heading">
-                <p class="game-kicker">THE CHRONICLE</p>
-                <h2>Choose your destination</h2>
-            </div>
-            <div class="items" role="menu" aria-label="Main menu">
-                <button type="button" role="menuitem" data-info="The person behind this chronicle." data-go="about">PROFILE</button>
-                <button type="button" role="menuitem" data-info="A record of skills, tools, and abilities." data-go="abilities">ABILITIES</button>
-                <button type="button" role="menuitem" data-info="Coursework and academic activities." data-go="assignments">QUEST JOURNAL</button>
-                <button type="button" role="menuitem" data-info="Projects and creative work." data-go="projects">ARCHIVES</button>
-                <button type="button" role="menuitem" data-info="Ways to get in touch." data-go="contact">CONTACT</button>
-            </div>
-            <p id="info" aria-live="polite"></p>
-            <p class="hints">↑ ↓ SELECT &nbsp; ENTER CONFIRM &nbsp; ESC BACK</p>
-        </div>
-    </div>
-    <button id="backToMenu" type="button" hidden>RETURN TO MENU</button>
-
-    <!-- Navigation -->
-    <header>
-        <nav>
-            <a href="#" class="logo">PROJECT ATLAS.</a>
-
-            <div class="nav-links">
-                <a href="#about">Profile</a>
-                <a href="#abilities">Abilities</a>
-                <a href="#assignments">Quest Journal</a>
-                <a href="#projects">Archives</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Homepage -->
-    <main>
-
-<!-- Homepage / Opening Screen -->
-<section id="home" class="hero cinematic-section">
-    <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/profile.mp4" type="video/mp4"></video>
-    <div class="section-shade"></div>
-
-    <div class="hero-content">
-
-        <p class="eyebrow">
-            WELCOME TO MY LITTLE CORNER
-        </p>
-
-        <h1>
-            Get to know<br>
-            <span>me.</span>
-        </h1>
-
-        <p class="hero-description">
-            A personal space where I share my journey,
-            interests, academic life, and little discoveries.
-        </p>
-
-        <a href="#about" class="explore-button">
-            Discover more ↓
-        </a>
-
-    </div>
-
-    <div class="hero-footer">
-        <span>PROJECT ATLAS</span>
-        <span>SCROLL TO EXPLORE</span>
-        <span>EST. 2026</span>
-    </div>
-
+<section class="screen on" id="load">
+  <img src="assets/loading.jpg" alt="">
+  <div id="status"><span id="pct">Now loading… 0%</span><div id="bar"></div></div>
 </section>
 
-        <!-- Assignments -->
-        <section id="assignments" class="assignments cinematic-section">
-            <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/quest-journal.mp4" type="video/mp4"></video>
-            <div class="section-shade"></div><div class="section-inner">
+<section class="screen" id="menu">
+  <video src="assets/menu.mp4" loop muted playsinline preload="auto"></video>
+  <nav>
+    <button data-go="project">Project</button>
+    <button data-go="skills">Skill</button>
+    <button data-go="about">About</button>
+    <button data-go="contact">Contact</button>
+  </nav>
+</section>
 
-            <p class="eyebrow">01 / ACADEMIC ARCHIVE</p>
+<section class="screen" id="project">
+  <video src="assets/project.mp4" loop muted playsinline></video>
+  <div class="panel"><h1>Project</h1>
+    <!-- EDIT: your projects -->
+    <div class="item"><b>Project name 1</b>Short description. <a href="#">Open project</a></div>
+    <div class="item"><b>Project name 2</b>Short description. <a href="#">Open project</a></div>
+    <button class="back">Back</button></div>
+</section>
 
-            <h2>My Assignments</h2>
+<section class="screen" id="skills">
+  <video src="assets/skills.mp4" loop muted playsinline></video>
+  <div class="panel"><h1>Skill</h1>
+    <!-- EDIT: your skills -->
+    <div class="item"><b>Skill 1</b>What you can do with it.</div>
+    <div class="item"><b>Skill 2</b>What you can do with it.</div>
+    <div class="item"><b>Skill 3</b>What you can do with it.</div>
+    <button class="back">Back</button></div>
+</section>
 
-            <p>
-                Explore my coursework and academic activities.
-            </p>
+<section class="screen" id="about">
+  <video src="assets/about.mp4" loop muted playsinline></video>
+  <div class="panel"><h1>About</h1>
+    <!-- EDIT: your introduction -->
+    <div class="item"><b>Dwi Felisya</b>Write a short introduction here: what you study and what you like to make.</div>
+    <button class="back">Back</button></div>
+</section>
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search assignments..."
-            >
+<section class="screen" id="contact">
+  <video src="assets/contact.mp4" loop muted playsinline></video>
+  <div class="panel"><h1>Contact</h1>
+    <div class="item"><b>Email</b><a href="mailto:dwifelisya@gmail.com">dwifelisya@gmail.com</a></div>
+    <div class="item"><b>Instagram</b><a href="https://instagram.com/beavtifel" target="_blank" rel="noopener">@beavtifel</a></div>
+    <button class="back">Back</button></div>
+</section>
 
-            <div id="assignmentList">
+<button id="sound">Sound off</button>
 
-                <!-- Assignment cards will go here -->
-
-            </div>
-
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="projects cinematic-section">
-            <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/archives.mp4" type="video/mp4"></video>
-            <div class="section-shade"></div><div class="section-inner">
-
-            <p class="eyebrow">02 / CREATIVE WORK</p>
-
-            <h2>My Projects</h2>
-
-            <p>
-                A showcase of things I've created and explored.
-            </p>
-
-            <div id="projectList">
-
-                <!-- Project cards will go here -->
-
-            </div>
-
-            </div>
-        </section>
-
-        <!-- About -->
-        <section id="about" class="about cinematic-section">
-            <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/profile.mp4" type="video/mp4"></video>
-            <div class="section-shade"></div><div class="section-inner">
-
-            <p class="eyebrow">03 / ABOUT THIS ARCHIVE</p>
-
-            <h2>Learning is a continuous journey.</h2>
-
-            <p>
-                Project Atlas is a digital space to document
-                my learning progress, ideas, and experiences.
-            </p>
-            <div class="profile-details">
-                <p><span>NAME</span>Dwi Felisya</p>
-                <p><span>INSTAGRAM</span><a href="https://instagram.com/beavtifel" target="_blank" rel="noopener">@beavtifel</a></p>
-                <p><span>EMAIL</span><a href="mailto:dwifelisya@gmail.com">dwifelisya@gmail.com</a></p>
-            </div>
-        </div>
-        </section>
-
-        <!-- Abilities -->
-        <section id="abilities" class="abilities cinematic-section">
-            <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/abilities.mp4" type="video/mp4"></video>
-            <div class="section-shade"></div><div class="section-inner">
-                <p class="eyebrow">04 / SKILL TREE</p>
-                <h2>Abilities</h2>
-                <p>Add your skills, tools, and proficiency levels here. These entries are editable placeholders, not assumed skills.</p>
-                <div class="placeholder-grid">
-                    <article class="card"><h3>Ability I</h3><p>Write a skill or strength here.</p></article>
-                    <article class="card"><h3>Ability II</h3><p>Add a tool, software, or subject you are learning.</p></article>
-                    <article class="card"><h3>Ability III</h3><p>Describe another skill and your current level.</p></article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact cinematic-section">
-            <video class="section-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/videos/contact.mp4" type="video/mp4"></video>
-            <div class="section-shade"></div><div class="section-inner">
-                <p class="eyebrow">05 / SEND A MESSAGE</p>
-                <h2>Contact</h2>
-                <p>Have a question or want to connect? Reach out through the links below.</p>
-                <div class="contact-links">
-                    <a href="mailto:dwifelisya@gmail.com">dwifelisya@gmail.com</a>
-                    <a href="https://instagram.com/beavtifel" target="_blank" rel="noopener">@beavtifel on Instagram</a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Project Atlas. All rights reserved.</p>
-        <p>Learning, exploring, and creating.</p>
-    </footer>
-
+<script src="script.js"></script>
 </body>
 </html>
