@@ -1,24 +1,23 @@
-# Project Atlas — Dark Fantasy RPG Portfolio
-
-A beginner-friendly static portfolio starter built with HTML, CSS and vanilla JavaScript.
+# Project Atlas — RPG-inspired portfolio
 
 ## Run locally
-Open `index.html` in a browser. For development, VS Code Live Server is recommended.
+Open `index.html` in a modern browser, or use VS Code Live Server. For GitHub Pages, upload the contents of this folder to the repository root.
 
-## Publish on GitHub Pages
-1. Create a new GitHub repository (for example `project-atlas`).
-2. Upload `index.html`, `style.css`, and `script.js` to the repository root.
-3. Open Settings → Pages.
-4. Under Build and deployment, choose Deploy from a branch.
-5. Select `main` and `/ (root)`, then Save.
+## Files
+- `index.html`, `style.css`, `script.js`
+- `assets/videos/`: supplied opening, menu, and section background videos
+- `assets/images/loading-screen.jpg`: supplied loading image
 
-## First edits
-- Profile: edit the `profile-screen` section in `index.html`.
-- Abilities: edit the three `.ability-card` articles.
-- Quest Journal: edit the `.journal-entry` articles. Keep `data-search` terms useful for search.
-- Archives: edit `.archive-card` articles and replace each `href="#"` with a real project URL.
-- Portrait: replace the `.portrait-placeholder` element with an `<img>` tag and style it in `style.css`.
-- Contact: update the Instagram and email anchors in `index.html`.
+## Editing content
+- Profile details are in the `#about` section in `index.html`.
+- Abilities are editable placeholder cards in the `#abilities` section.
+- Add assignment cards inside `#assignmentList` and project cards inside `#projectList`. Use an element with class `card` for each item. Assignment search filters the assignment cards by their text.
+- No assignment or project entries were included in the source ZIP, so the original empty containers have been retained rather than inventing portfolio content.
+
+## Video behavior
+- The opening video is muted, plays once, and stays on its final frame.
+- The main-menu video and each section background are muted and loop.
+- Browsers may delay autoplay until media is ready; all videos are muted and inline to improve autoplay compatibility.
 
 ## Notes
-The journal and archive entries are starter examples, not recovered data from an older website. The title-screen landscape is loaded from Unsplash; the Google Fonts are loaded online. The site itself is static and GitHub Pages compatible.
+The supplied video assets are included as-is. Keep the `assets` folder and its filenames/paths together with the HTML, CSS, and JavaScript files.

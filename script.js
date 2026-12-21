@@ -1,206 +1,147 @@
-/* PROJECT ATLAS — screen navigation, keyboard controls and ambience */
 (() => {
-  "use strict";
+  const game = document.getElementById('game');
+  const openingVideo = document.getElementById('openingVideo');
+  const menuVideo = document.getElementById('menuVideo');
+  const items = [...document.querySelectorAll('.items button')];
+  const info = document.getElementById('info');
+  const startButton = document.getElementById('startButton');
+  const backButton = document.getElementById('backToMenu');
+  const page = [...document.querySelectorAll('header, main, footer')];
+  let selected = 0;
 
-  const screens = [...document.querySelectorAll(".screen")];
-  const menuOptions = [...document.querySelectorAll(".menu-option")];
-  const beginButton = document.getElementById("begin-button");
-  const status = document.getElementById("screen-reader-status");
-  const searchInput = document.getElementById("searchInput");
-  const assignmentList = document.getElementById("assignmentList");
-  const questCount = document.getElementById("quest-count");
-  const noResults = document.getElementById("no-results");
+  function setPageInert(value) {
+    page.forEach(element => { element.inert = value; });
+    backButton.hidden = value;
+  }
 
-  let currentScreen = "title-screen";
-  let selectedMenuIndex = 0;
-
-  function showScreen(screenId) {
-    const next = document.getElementById(screenId);
-    if (!next) return;
-
-    screens.forEach(screen => {
-      const isActive = screen === next;
-      screen.classList.toggle("active", isActive);
-      screen.setAttribute("aria-hidden", String(!isActive));
-    });
-
-    currentScreen = screenId;
-    status.textContent = `${next.querySelector("h1, h2")?.textContent || "Project Atlas"} screen`;
-
-    if (screenId === "menu-screen") {
-      updateMenuSelection(selectedMenuIndex);
-      menuOptions[selectedMenuIndex]?.focus({ preventScroll: true });
+  function showScreen(name) {
+    game.classList.remove('closed');
+    game.dataset.screen = name;
+    setPageInert(true);
+    if (name === 'menu') {
+      menuVideo.play().catch(() => {});
+      select(selected, false);
     } else {
-      next.querySelector(".back-button")?.focus({ preventScroll: true });
+      menuVideo.pause();
     }
   }
 
-  function startGame() {
-    selectedMenuIndex = 0;
-    showScreen("menu-screen");
-  }
-
-  function updateMenuSelection(index) {
-    selectedMenuIndex = (index + menuOptions.length) % menuOptions.length;
-    menuOptions.forEach((option, i) => {
-      const selected = i === selectedMenuIndex;
-      option.classList.toggle("selected", selected);
-      option.setAttribute("aria-current", selected ? "true" : "false");
+  function select(index, focus = true) {
+    selected = (index + items.length) % items.length;
+    items.forEach((item, i) => {
+      const active = i === selected;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-current', active ? 'true' : 'false');
     });
+    info.textContent = items[selected].dataset.info || '';
+    if (focus) items[selected].focus({ preventScroll: true });
   }
 
-  function chooseMenuOption(index = selectedMenuIndex) {
-    const destination = menuOptions[index]?.dataset.screen;
-    if (destination) showScreen(destination);
+  function openDestination() {
+    const target = items[selected].dataset.go;
+    if (!target) return;
+    game.classList.add('closed');
+    setPageInert(false);
+    document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    backButton.hidden = false;
   }
 
-  beginButton.addEventListener("click", startGame);
-
-  // The title screen also responds to Enter and a click on its open background.
-  document.getElementById("title-screen").addEventListener("click", event => {
-    if (event.target.closest("button")) return;
-    startGame();
+  items.forEach((item, index) => {
+    item.addEventListener('mouseenter', () => select(index, false));
+    item.addEventListener('focus', () => select(index, false));
+    item.addEventListener('click', () => { select(index, false); openDestination(); });
   });
 
-  menuOptions.forEach((option, index) => {
-    option.addEventListener("mouseenter", () => updateMenuSelection(index));
-    option.addEventListener("focus", () => updateMenuSelection(index));
-    option.addEventListener("click", () => chooseMenuOption(index));
-  });
+  startButton.addEventListener('click', () => showScreen('menu'));
+  backButton.addEventListener('click', () => showScreen('menu'));
 
-  document.querySelectorAll('[data-action="menu"]').forEach(button => {
-    button.addEventListener("click", () => showScreen("menu-screen"));
-  });
-
-  document.querySelectorAll('[data-action="home"]').forEach(link => {
-    link.addEventListener("click", event => {
+  document.addEventListener('keydown', event => {
+    if (event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
+    const overlayOpen = !game.classList.contains('closed');
+    if (event.key === 'Escape') {
       event.preventDefault();
-      showScreen("title-screen");
-    });
-  });
-
-  document.querySelectorAll("[data-inert-link]").forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      status.textContent = "This is a sample project link. Replace its href with your project URL.";
-    });
-  });
-
-  document.addEventListener("keydown", event => {
-    const typing = event.target.matches("input, textarea, select, [contenteditable='true']");
-    if (typing) {
-      if (event.key === "Escape") event.target.blur();
-      return;
-    }
-
-    if (currentScreen === "title-screen") {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        startGame();
+      if (overlayOpen && game.dataset.screen === 'menu') {
+        game.classList.add('closed');
+        setPageInert(false);
+        backButton.hidden = false;
+      } else if (overlayOpen) {
+        showScreen('title');
+      } else {
+        showScreen('menu');
       }
       return;
     }
-
-    if (currentScreen === "menu-screen") {
-      if (event.key === "ArrowDown") {
-        event.preventDefault();
-        updateMenuSelection(selectedMenuIndex + 1);
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        updateMenuSelection(selectedMenuIndex - 1);
-      } else if (event.key === "Enter") {
-        event.preventDefault();
-        chooseMenuOption();
-      } else if (event.key === "Escape") {
-        event.preventDefault();
-        showScreen("title-screen");
+    if (!overlayOpen) return;
+    if (game.dataset.screen === 'title' && event.key === 'Enter') {
+      event.preventDefault(); showScreen('menu');
+    } else if (game.dataset.screen === 'menu') {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault(); select(selected + (event.key === 'ArrowDown' ? 1 : -1));
+      } else if (event.key === 'Enter') {
+        event.preventDefault(); openDestination();
       }
-      return;
-    }
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      showScreen("menu-screen");
     }
   });
 
-  // Assignment / quest journal search.
+  // The opening clip plays once. Native video playback holds its final frame.
+  // Reveal the title prompt after the browser has loaded enough of the video.
+  function revealTitle() {
+    document.getElementById('fill').style.width = '100%';
+    showScreen('title');
+    openingVideo.play().catch(() => {});
+  }
+  if (openingVideo.readyState >= 2) {
+    revealTitle();
+  } else {
+    openingVideo.addEventListener('canplay', revealTitle, { once: true });
+    openingVideo.addEventListener('error', revealTitle, { once: true });
+    window.setTimeout(revealTitle, 3500);
+  }
+
+  // Keep the existing assignment search hook intact; cards/data can be added
+  // to #assignmentList and #projectList without changing this interaction.
+  const searchInput = document.getElementById('searchInput');
+  const assignmentList = document.getElementById('assignmentList');
   if (searchInput && assignmentList) {
-    const entries = [...assignmentList.querySelectorAll(".journal-entry")];
-
-    function filterEntries() {
+    searchInput.addEventListener('input', () => {
       const query = searchInput.value.trim().toLowerCase();
-      let visible = 0;
-
-      entries.forEach(entry => {
-        const searchable = `${entry.textContent} ${entry.dataset.search || ""}`.toLowerCase();
-        const match = searchable.includes(query);
-        entry.hidden = !match;
-        if (match) visible++;
+      assignmentList.querySelectorAll('.card').forEach(card => {
+        card.hidden = !card.textContent.toLowerCase().includes(query);
       });
-
-      questCount.textContent = `${String(visible).padStart(2, "0")} RECORD${visible === 1 ? "" : "S"}`;
-      noResults.hidden = visible !== 0;
-    }
-
-    searchInput.addEventListener("input", filterEntries);
-    document.addEventListener("keydown", event => {
-      if (event.key === "/" && currentScreen === "journal-screen" && document.activeElement !== searchInput) {
-        event.preventDefault();
-        searchInput.focus();
-      }
     });
   }
 
-  // Lightweight ambient particles; respects reduced-motion preferences.
-  const canvas = document.getElementById("particles");
-  const context = canvas.getContext("2d");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let particles = [];
-  let animationFrame;
-
-  function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * ratio);
-    canvas.height = Math.floor(window.innerHeight * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    particles = Array.from({ length: Math.min(55, Math.floor(window.innerWidth / 24)) }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      radius: Math.random() * 1.4 + .3,
-      speed: Math.random() * .22 + .06,
-      alpha: Math.random() * .45 + .12
+  // Subtle ember drift, with a reduced-motion fallback.
+  const canvas = document.getElementById('embers');
+  const ctx = canvas?.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && ctx && !reduceMotion) {
+    const embers = Array.from({length: 48}, () => ({
+      x: Math.random(), y: Math.random(), size: Math.random() * 1.8 + .5,
+      speed: Math.random() * .0007 + .0002, alpha: Math.random() * .45 + .2
     }));
-  }
-
-  function drawParticles() {
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    particles.forEach(particle => {
-      context.beginPath();
-      context.fillStyle = `rgba(218, 195, 151, ${particle.alpha})`;
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fill();
-      particle.y -= particle.speed;
-      particle.x += Math.sin(particle.y * .008) * .12;
-      if (particle.y < -5) {
-        particle.y = window.innerHeight + 5;
-        particle.x = Math.random() * window.innerWidth;
+    let frame;
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth, h = window.innerHeight;
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      embers.forEach(p => {
+        p.y -= p.speed;
+        if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+        ctx.fillStyle = `rgba(232,190,116,${p.alpha})`;
+        ctx.fillRect(p.x * w, p.y * h, p.size, p.size);
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    draw();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(frame);
+      else draw();
     });
-    animationFrame = requestAnimationFrame(drawParticles);
   }
-
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
-  if (!reduceMotion) drawParticles();
-  else {
-    context.fillStyle = "rgba(218,195,151,.25)";
-    particles.forEach(p => {
-      context.beginPath();
-      context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      context.fill();
-    });
-  }
-
-  window.addEventListener("pagehide", () => cancelAnimationFrame(animationFrame));
 })();
