@@ -145,12 +145,75 @@ a {                                 /* warna link */
 
 
 /* ===== 7. TOMBOL ===== */
-button {                            /* gaya dasar semua tombol */
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
+button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+    padding: 12px 28px;
+    position: relative;
+    display: inline-block;
+
+    transition:
+        color 0.4s ease,
+        text-shadow 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* LIGHT SWEEP */
+button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+    );
+
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+button:hover::before {
+    transform: translateX(120%);
+}
+
+/* GLOW */
+button:hover {
+    color: white;
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 20px rgba(255,255,255,0.5),
+        0 0 35px rgba(255,255,255,0.3);
+
+    transform: scale(1.04);
+}
+
+/* UNDERLINE */
+button::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+
+    width: 0;
+    height: 1px;
+    background: white;
+    box-shadow: 0 0 8px white;
+
+    transition: width 0.4s ease, left 0.4s ease;
+}
+
+button:hover::after {
+    width: 70%;
+    left: 15%;
 }
 
 .back {                             /* tombol Back */
