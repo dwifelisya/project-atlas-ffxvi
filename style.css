@@ -1,22 +1,189 @@
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;background:#000;color:#e8eefc;font-family:Rosario,"Segoe UI",sans-serif;overflow:hidden}
-video,#load img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.screen{position:fixed;inset:0;display:none}
-.screen.on{display:block}
-#load{cursor:pointer;z-index:2}
-#status{position:absolute;right:5vw;bottom:6vh;width:260px;text-align:right}
-#bar{height:3px;background:#3aa0ff;width:0;margin-top:8px}
-#menu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 34%,transparent 50%);pointer-events:none}
-nav{z-index:1;position:absolute;left:7vw;top:56%;width:min(300px,80vw)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-nav button{display:block;width:100%;text-align:left;font-size:clamp(18px,2vw,28px);padding:6px 18px;border-left:3px solid transparent;background:linear-gradient(90deg,#06122acc,transparent)}
-nav button.sel{border-color:#bfe2ff;background:linear-gradient(90deg,#0d6fc4,#0d6fc400);text-shadow:0 0 8px #7cc4ff}
-.panel{position:absolute;left:5vw;top:10vh;width:min(440px,90vw);max-height:76vh;overflow:auto;padding:24px;background:linear-gradient(160deg,#0a2a66e6,#020819e6);border:1px solid #5f97d6;box-shadow:0 0 24px #1565c066}
-h1{font-size:34px;font-weight:600;border-bottom:1px solid #5f97d6;margin-bottom:16px}
-.item{padding:10px 0;border-bottom:1px solid #ffffff22;line-height:1.5}
-.item b{display:block;font-size:19px}
-a{color:#9fd2ff}
-.back{margin-top:18px;border:1px solid #5f97d6;padding:6px 16px}
-#sound{position:fixed;right:16px;top:16px;z-index:3;border:1px solid #ffffff66;padding:5px 12px;background:#0008}
-button:focus-visible,a:focus-visible{outline:2px solid #fff}
-@media(max-width:700px){#menu video{object-position:70% center}.panel{top:auto;bottom:3vh;max-height:65vh}}
+/* =========================================
+   DAFTAR ISI
+   1. Dasar (reset & font)
+   2. Video dan gambar latar
+   3. Pergantian layar
+   4. Layar loading
+   5. Menu utama
+   6. Panel isi (Project, Skill, About, Contact)
+   7. Tombol
+   8. Tampilan HP
+   ========================================= */
+
+
+/* ===== 1. DASAR (reset & font) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;                 /* warna latar website */
+  color: #e8eefc;                   /* warna teks */
+  font-family: Rosario, "Segoe UI", sans-serif;
+}
+
+
+/* ===== 2. VIDEO DAN GAMBAR LATAR ===== */
+video,
+#load img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                /* memenuhi layar */
+}
+
+
+/* ===== 3. PERGANTIAN LAYAR ===== */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;                    /* semua layar disembunyikan */
+}
+
+.screen.on {
+  display: block;                   /* hanya layar aktif yang tampil */
+}
+
+
+/* ===== 4. LAYAR LOADING ===== */
+#load {
+  z-index: 2;
+  cursor: pointer;
+}
+
+#status {                           /* teks loading di kanan bawah */
+  position: absolute;
+  right: 5vw;
+  bottom: 6vh;
+  width: 260px;
+  text-align: right;
+}
+
+#bar {                              /* garis loading */
+  width: 0;
+  height: 3px;
+  margin-top: 8px;
+  background: #3aa0ff;
+}
+
+
+/* ===== 5. MENU UTAMA ===== */
+#menu::after {                      /* bayangan hitam di sisi kiri video */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000 34%, transparent 50%);
+  pointer-events: none;
+}
+
+nav {                               /* posisi daftar menu */
+  position: absolute;
+  z-index: 1;
+  left: 7vw;
+  top: 56%;
+  width: min(300px, 80vw);
+}
+
+nav button {                        /* tiap pilihan menu */
+  display: block;
+  width: 100%;
+  padding: 6px 18px;
+  text-align: left;
+  font-size: clamp(18px, 2vw, 28px);
+  border-left: 3px solid transparent;
+  background: linear-gradient(90deg, #06122acc, transparent);
+}
+
+nav button.sel {                    /* menu yang sedang dipilih */
+  border-color: #bfe2ff;
+  background: linear-gradient(90deg, #0d6fc4, #0d6fc400);
+  text-shadow: 0 0 8px #7cc4ff;
+}
+
+
+/* ===== 6. PANEL ISI (Project, Skill, About, Contact) ===== */
+.panel {                            /* kotak biru */
+  position: absolute;
+  left: 5vw;
+  top: 10vh;
+  width: min(440px, 90vw);
+  max-height: 76vh;
+  overflow: auto;
+  padding: 24px;
+  background: linear-gradient(160deg, #0a2a66e6, #020819e6);
+  border: 1px solid #5f97d6;
+  box-shadow: 0 0 24px #1565c066;
+}
+
+h1 {                                /* judul panel */
+  margin-bottom: 16px;
+  font-size: 34px;
+  font-weight: 600;
+  border-bottom: 1px solid #5f97d6;
+}
+
+.item {                             /* satu baris isi */
+  padding: 10px 0;
+  line-height: 1.5;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.item b {                           /* nama project / skill */
+  display: block;
+  font-size: 19px;
+}
+
+a {                                 /* warna link */
+  color: #9fd2ff;
+}
+
+
+/* ===== 7. TOMBOL ===== */
+button {                            /* gaya dasar semua tombol */
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.back {                             /* tombol Back */
+  margin-top: 18px;
+  padding: 6px 16px;
+  border: 1px solid #5f97d6;
+}
+
+#sound {                            /* tombol suara di kanan atas */
+  position: fixed;
+  z-index: 3;
+  right: 16px;
+  top: 16px;
+  padding: 5px 12px;
+  border: 1px solid #ffffff66;
+  background: #0008;
+}
+
+button:focus-visible,
+a:focus-visible {                   /* garis saat pakai keyboard */
+  outline: 2px solid #fff;
+}
+
+
+/* ===== 8. TAMPILAN HP ===== */
+@media (max-width: 700px) {
+  #menu video {
+    object-position: 70% center;    /* agar pedang tetap terlihat */
+  }
+
+  .panel {
+    top: auto;
+    bottom: 3vh;
+    max-height: 65vh;
+  }
+}
