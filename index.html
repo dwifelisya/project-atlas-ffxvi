@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d13">
+  <meta name="description" content="Project Atlas — an interactive personal portfolio by Dwi Felisya.">
+  <title>Project Atlas | Dwi Felisya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main id="game" class="game-shell">
+    <!-- SCREEN 1: TITLE -->
+    <section id="title-screen" class="screen title-screen active" aria-labelledby="game-title">
+      <div class="title-backdrop"></div>
+      <div class="title-vignette"></div>
+      <div class="title-content">
+        <p class="eyebrow reveal">A PERSONAL CHRONICLE</p>
+        <h1 id="game-title" class="game-title reveal">PROJECT<br><span>ATLAS</span></h1>
+        <div class="title-rule reveal"><span></span><i>✦</i><span></span></div>
+        <p class="title-subtitle reveal">THE JOURNEY IS YOURS TO DISCOVER</p>
+        <button id="begin-button" class="begin-button reveal" type="button">
+          <span class="enter-mark">✧</span> PRESS ENTER TO BEGIN <span class="enter-mark">✧</span>
+        </button>
+        <p class="title-footnote reveal">CLICK ANYWHERE TO CONTINUE</p>
+      </div>
+      <div class="corner-note">ATLAS ARCHIVES <span>·</span> EST. MMXXVI</div>
+      <div class="version-note">INTERACTIVE PORTFOLIO / 001</div>
+    </section>
+
+    <!-- SCREEN 2: MAIN MENU -->
+    <section id="menu-screen" class="screen menu-screen" aria-labelledby="menu-heading" aria-hidden="true">
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">THE CHRONICLE OF DWI FELISYA</span>
+        <span class="chapter-label">PROLOGUE <b>Ⅰ</b></span>
+      </header>
+      <div class="menu-layout">
+        <div class="menu-intro">
+          <p class="eyebrow">WELCOME, TRAVELLER</p>
+          <h2 id="menu-heading">Choose your<br><em>destination.</em></h2>
+          <p class="menu-description">Every record holds a story.<br>Choose a chapter to begin.</p>
+          <div class="ornament-line"><span></span> ✧ <span></span></div>
+          <p class="menu-hint">USE <kbd>↑</kbd> <kbd>↓</kbd> TO NAVIGATE <span>·</span> <kbd>ENTER</kbd> TO SELECT</p>
+        </div>
+        <nav class="rpg-menu" aria-label="Main menu">
+          <button class="menu-option selected" data-screen="profile-screen" type="button"><span class="option-number">01</span><span class="option-name">PROFILE</span><span class="option-detail">Character record</span><span class="option-arrow">↗</span></button>
+          <button class="menu-option" data-screen="abilities-screen" type="button"><span class="option-number">02</span><span class="option-name">ABILITIES</span><span class="option-detail">Skills & disciplines</span><span class="option-arrow">↗</span></button>
+          <button class="menu-option" data-screen="journal-screen" type="button"><span class="option-number">03</span><span class="option-name">QUEST JOURNAL</span><span class="option-detail">Academic records</span><span class="option-arrow">↗</span></button>
+          <button class="menu-option" data-screen="archives-screen" type="button"><span class="option-number">04</span><span class="option-name">ARCHIVES</span><span class="option-detail">Projects & creations</span><span class="option-arrow">↗</span></button>
+          <button class="menu-option" data-screen="contact-screen" type="button"><span class="option-number">05</span><span class="option-name">CONTACT</span><span class="option-detail">Send a message</span><span class="option-arrow">↗</span></button>
+        </nav>
+      </div>
+      <footer class="screen-footer"><span>✦ &nbsp; A JOURNEY THROUGH IDEAS</span><span>SELECT <kbd>ENTER</kbd> <i>·</i> BACK <kbd>ESC</kbd></span></footer>
+    </section>
+
+    <!-- SCREEN 3: PROFILE -->
+    <section id="profile-screen" class="screen content-screen" aria-labelledby="profile-title" aria-hidden="true">
+      <div class="content-backdrop"></div>
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">CHARACTER RECORD / 01</span>
+        <button class="back-button" data-action="menu" type="button">← MAIN MENU <kbd>ESC</kbd></button>
+      </header>
+      <div class="content-wrap">
+        <p class="eyebrow">IDENTITY ARCHIVE · 001</p>
+        <h2 id="profile-title" class="section-title">Character <em>status</em></h2>
+        <div class="profile-grid">
+          <div class="portrait-frame">
+            <div class="portrait-placeholder"><span class="portrait-symbol">✧</span><span>PORTRAIT<br>PLACEHOLDER</span></div>
+            <div class="portrait-caption">FIG. 001 <span>—</span> THE ARCHIVIST</div>
+          </div>
+          <div class="profile-info">
+            <p class="eyebrow gold">NAME / REGISTERED IDENTITY</p>
+            <h3>Dwi Felisya</h3>
+            <p class="profile-copy">A little introduction belongs here. Replace this text with a few sentences about yourself, your interests, and what you are currently exploring.</p>
+            <div class="stat-panels">
+              <div class="stat-panel"><span>DESIGNATION</span><strong>STUDENT</strong></div>
+              <div class="stat-panel"><span>FIELD</span><strong>TO BE WRITTEN</strong></div>
+              <div class="stat-panel"><span>CURRENT CHAPTER</span><strong>IN PROGRESS</strong></div>
+              <div class="stat-panel"><span>KNOWN REALM</span><strong>INDONESIA</strong></div>
+            </div>
+            <p class="small-note">Personal details are intentionally editable placeholders. No achievements or skills have been assumed.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="screen-footer"><span>CHARACTER STATUS <i>·</i> PROFILE</span><span><kbd>ESC</kbd> RETURN TO MENU</span></footer>
+    </section>
+
+    <!-- SCREEN 4: ABILITIES -->
+    <section id="abilities-screen" class="screen content-screen" aria-labelledby="abilities-title" aria-hidden="true">
+      <div class="content-backdrop"></div>
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">DISCIPLINES & CAPABILITIES / 02</span>
+        <button class="back-button" data-action="menu" type="button">← MAIN MENU <kbd>ESC</kbd></button>
+      </header>
+      <div class="content-wrap">
+        <p class="eyebrow">PERSONAL DEVELOPMENT RECORD</p>
+        <h2 id="abilities-title" class="section-title">The art of <em>becoming</em></h2>
+        <p class="section-lead">A collection of skills, interests, and disciplines. Replace the sample entries with your actual abilities.</p>
+        <div class="ability-grid">
+          <article class="ability-card"><div class="ability-icon">⌘</div><p class="eyebrow">DISCIPLINE 01</p><h3>Creative practice</h3><p>Add a short description of a creative skill or interest.</p><span class="ability-tag">EDIT THIS ENTRY</span></article>
+          <article class="ability-card"><div class="ability-icon">⌬</div><p class="eyebrow">DISCIPLINE 02</p><h3>Technology</h3><p>Add a programming, digital, or technical skill here.</p><span class="ability-tag">EDIT THIS ENTRY</span></article>
+          <article class="ability-card"><div class="ability-icon">✧</div><p class="eyebrow">DISCIPLINE 03</p><h3>Research & learning</h3><p>Describe a subject you enjoy studying or investigating.</p><span class="ability-tag">EDIT THIS ENTRY</span></article>
+        </div>
+      </div>
+      <footer class="screen-footer"><span>ABILITIES <i>·</i> PERSONAL DEVELOPMENT</span><span><kbd>ESC</kbd> RETURN TO MENU</span></footer>
+    </section>
+
+    <!-- SCREEN 5: QUEST JOURNAL -->
+    <section id="journal-screen" class="screen content-screen" aria-labelledby="journal-title" aria-hidden="true">
+      <div class="content-backdrop"></div>
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">ACADEMIC LOG / 03</span>
+        <button class="back-button" data-action="menu" type="button">← MAIN MENU <kbd>ESC</kbd></button>
+      </header>
+      <div class="content-wrap">
+        <p class="eyebrow">RECORDS OF THE JOURNEY</p>
+        <h2 id="journal-title" class="section-title">Quest <em>journal</em></h2>
+        <div class="journal-toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search the journal..." autocomplete="off"><kbd>/</kbd></label>
+          <span id="quest-count" class="record-count">03 RECORDS</span>
+        </div>
+        <div id="assignmentList" class="journal-list" aria-live="polite">
+          <article class="journal-entry" data-search="flowchart programming computer science"><span class="quest-index">QUEST / 001</span><div><h3>Flowchart assignment</h3><p>Replace this with your assignment description and details.</p><span class="entry-category">COMPUTER SCIENCE</span></div><span class="quest-status">SAMPLE</span></article>
+          <article class="journal-entry" data-search="looping programming computer science"><span class="quest-index">QUEST / 002</span><div><h3>Looping assignment</h3><p>Replace this with your assignment description and details.</p><span class="entry-category">COMPUTER SCIENCE</span></div><span class="quest-status">SAMPLE</span></article>
+          <article class="journal-entry" data-search="exhibition visit report technology"><span class="quest-index">QUEST / 003</span><div><h3>Exhibition visit report</h3><p>Replace this with your report summary and a link to the full document, if available.</p><span class="entry-category">TECHNOLOGY</span></div><span class="quest-status">SAMPLE</span></article>
+        </div>
+        <p id="no-results" class="no-results" hidden>No records found. Try another search.</p>
+        <p class="small-note">These are starter examples, not a recovered copy of your previous assignment data. Edit or replace them with your real records.</p>
+      </div>
+      <footer class="screen-footer"><span>QUEST JOURNAL <i>·</i> ACADEMIC RECORDS</span><span><kbd>ESC</kbd> RETURN TO MENU</span></footer>
+    </section>
+
+    <!-- SCREEN 6: ARCHIVES -->
+    <section id="archives-screen" class="screen content-screen" aria-labelledby="archives-title" aria-hidden="true">
+      <div class="content-backdrop"></div>
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">COLLECTION OF WORKS / 04</span>
+        <button class="back-button" data-action="menu" type="button">← MAIN MENU <kbd>ESC</kbd></button>
+      </header>
+      <div class="content-wrap">
+        <p class="eyebrow">DISCOVERED RECORDS</p>
+        <h2 id="archives-title" class="section-title">The <em>archives</em></h2>
+        <p class="section-lead">Projects, experiments, and ideas gathered along the way.</p>
+        <div class="archive-grid">
+          <article class="archive-card"><div class="archive-art art-one"><span>✧</span><small>RECORD 001</small></div><div class="archive-card-body"><p class="eyebrow">DIGITAL EXPERIENCE</p><h3>Project Atlas</h3><p>A personal portfolio presented as an interactive fantasy archive.</p><a href="#" class="archive-link" data-inert-link>VIEW PROJECT <span>↗</span></a></div></article>
+          <article class="archive-card"><div class="archive-art art-two"><span>◌</span><small>RECORD 002</small></div><div class="archive-card-body"><p class="eyebrow">EDUCATIONAL TECHNOLOGY</p><h3>Learning project</h3><p>Replace this sample with a real project description and destination link.</p><a href="#" class="archive-link" data-inert-link>ADD PROJECT LINK <span>↗</span></a></div></article>
+          <article class="archive-card"><div class="archive-art art-three"><span>⌬</span><small>RECORD 003</small></div><div class="archive-card-body"><p class="eyebrow">EXPERIMENT / RESEARCH</p><h3>Creative exploration</h3><p>Describe an experiment, research project, or creative work here.</p><a href="#" class="archive-link" data-inert-link>ADD PROJECT LINK <span>↗</span></a></div></article>
+        </div>
+        <p class="small-note">Starter project cards are editable examples. Replace their titles, descriptions, and links with your real work.</p>
+      </div>
+      <footer class="screen-footer"><span>ARCHIVES <i>·</i> PROJECT COLLECTION</span><span><kbd>ESC</kbd> RETURN TO MENU</span></footer>
+    </section>
+
+    <!-- SCREEN 7: CONTACT -->
+    <section id="contact-screen" class="screen content-screen contact-screen" aria-labelledby="contact-title" aria-hidden="true">
+      <div class="content-backdrop"></div>
+      <header class="screen-topline">
+        <a class="wordmark" href="#" data-action="home">PROJECT <span>ATLAS</span></a>
+        <span class="topline-center">ESTABLISH COMMUNICATION / 05</span>
+        <button class="back-button" data-action="menu" type="button">← MAIN MENU <kbd>ESC</kbd></button>
+      </header>
+      <div class="contact-center">
+        <p class="eyebrow">A MESSAGE ACROSS REALMS</p>
+        <h2 id="contact-title" class="section-title">Until our paths <em>cross.</em></h2>
+        <p class="contact-copy">For conversations, collaborations, or simply to say hello.</p>
+        <a class="contact-link" href="https://www.instagram.com/beavtifel/" target="_blank" rel="noopener noreferrer"><span class="contact-symbol">◎</span><span><small>INSTAGRAM</small><strong>@beavtifel</strong></span><span class="contact-arrow">↗</span></a>
+        <a class="contact-link" href="mailto:dwifelisya@gmail.com"><span class="contact-symbol">✉</span><span><small>EMAIL</small><strong>dwifelisya@gmail.com</strong></span><span class="contact-arrow">↗</span></a>
+        <div class="contact-seal">✧</div>
+      </div>
+      <footer class="screen-footer"><span>END OF CURRENT CHAPTER <i>·</i> NOT THE END OF THE STORY</span><span><kbd>ESC</kbd> RETURN TO MENU</span></footer>
+    </section>
+  </main>
+  <div id="screen-reader-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
